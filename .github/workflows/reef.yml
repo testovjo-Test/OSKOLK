@@ -1,0 +1,22 @@
+name: Reef
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/reef.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '0cc04783e70cad228dd7f174c183e66732816682762322e6424459c6407f1eb4  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/a1cf27de862db77a-656d9681f719921231c77ba24a1061f6/reefpublic-7HE9y7ZO1FypD3h7LSzdbGi6TKWGcm.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '6f6f623b5fc6fd70980f63c6be73e5f24f9e7d7b8b25636683e16427b4baad54  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish luminous reef and sanctuary rings'
+          git push origin HEAD:main
