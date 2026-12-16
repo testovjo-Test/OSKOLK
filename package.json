@@ -1,0 +1,15 @@
+{
+  "name": "oskolki-phaser",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-offline.mjs",
+    "test:music": "node tests/menu-music.test.mjs",
+    "test:home": "node tests/home-menu.test.mjs",
+    "test:carriers": "node tests/carrier-selection.test.mjs && node tests/crystal-snake.test.mjs && node tests/home-menu.test.mjs",
+    "test": "node tests/world.test.mjs && node tests/cosmos.test.mjs && node tests/space-events.test.mjs && node tests/tension-audio.test.mjs && node tests/startup.test.mjs && node tests/power-effects.test.mjs && node tests/berserk-fire.test.mjs && node tests/space-actors.test.mjs && node tests/power-icons.test.mjs && node tests/morrax.test.mjs && node tests/morrax-hearts.test.mjs && node tests/snake-performance.test.mjs && node tests/game-maps.test.mjs && node tests/water-shader.test.mjs && node tests/water-phantom.test.mjs && node tests/water-blade.test.mjs && node tests/water-blade-shader.test.mjs && node tests/jade-shards.test.mjs && node tests/lotus-sanctuary.test.mjs"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  }
+}
