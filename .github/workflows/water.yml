@@ -1,0 +1,22 @@
+name: Water
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/water.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '1ab91ba6fd343c7caeab392a0d8d8ead735a4b2d924980997d4251a2dc266aae  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/8a3cabaeeddd9eba-b7528fdd0c006b74984d59f0b99a30e2/waterpublic-8nmQVFSBvKajEENHnSmrvqSdg3t278.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '6bc540a558781c6ae7af25bf8574b9a1bfd8b9ae828675f2aa191544d4bb8feb  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish sanctuary without fish and jellyfish, with water ripples'
+          git push origin HEAD:main
