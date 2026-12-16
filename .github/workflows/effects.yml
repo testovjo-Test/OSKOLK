@@ -1,0 +1,22 @@
+name: Release effects
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/effects.yml]
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '2c3a45fe2c0a4ca40238da3ed5f2cc68050689122268e9f1f664e80753caec9b  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/16a934a4969bf2c7-0f03ee8649ba9d3e37bb72d7b4bb3a09/release-hXGWRhUOrLPDitt5NWLi2PXzwRski0.zip' -o release.zip
+          unzip -p release.zip PLAY.html > release.html
+          echo 'fe85b17af6656cf0174aa5b06c2eaaf0d74e427f90e96880125c6fc3a1ef010a  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish water crescents and jade shard cleanup'
+          git push origin HEAD:main
