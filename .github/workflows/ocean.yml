@@ -1,0 +1,22 @@
+name: Echo release
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/ocean.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '11144faea8354fd77c824849b1d782e0491d4ec21c4725f4d987b9550983b850  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/842397263be8f138-f2430f82e33c099917651502225383dc/echopublic-plzZm1g3YfEfoeBt6g6M2pgkUworJH.zip' -o release.zip
+          unzip -p release.zip PLAY.html > release.html
+          echo '0cc04783e70cad228dd7f174c183e66732816682762322e6424459c6407f1eb4  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish the living ocean in Echo Sanctuary'
+          git push origin HEAD:main
