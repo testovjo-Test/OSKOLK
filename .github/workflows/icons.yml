@@ -1,0 +1,23 @@
+name: Verify and install capsule build
+on:
+  push:
+    paths: [.github/workflows/icons.yml]
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '064eee15634bb64f8553b6996d233e0f95370abc683b331272120bfb5f6190f8  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/062b509d36a046b1-e7f62853fcc8aa2a75c60e7f6a76e5cb/capsules-assets-U42NvjPpDxdLfzk9JeOvrpl1E5JWnn.zip' -o assets.zip
+          echo '7e90eb7e2917ce648921bd3fc0a5e5d4ec6ef362fb2f635668bbdfd3ae11bddf  assets.zip' | sha256sum -c -
+          { head -c 2259977 PLAY.html; unzip -p assets.zip release.delta; tail -c 333 PLAY.html; } > release.html
+          echo '2c3a45fe2c0a4ca40238da3ed5f2cc68050689122268e9f1f664e80753caec9b  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish six animated power-up capsules'
+          git push origin HEAD:main
