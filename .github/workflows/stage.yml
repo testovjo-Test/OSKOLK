@@ -1,0 +1,32 @@
+name: Stage verified game
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/stage.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          set -eu
+          test "$(git hash-object PLAY.html)" = b49e8ade31ced79fecb825db946e615f9843c356
+          npm install --prefix "$RUNNER_TEMP/compiler" --ignore-scripts --no-audit --no-fund esbuild@0.28.2
+          NODE_PATH="$RUNNER_TEMP/compiler/node_modules" node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('PLAY.html','utf8');
+          const start = html.lastIndexOf('<script>') + 8;
+          const end = html.lastIndexOf('</script>');
+          const output = require('esbuild').transformSync(html.slice(start,end),{minify:true,format:'iife',target:'es2020',charset:'utf8',sourcemap:false,legalComments:'inline'});
+          fs.writeFileSync('release.html',html.slice(0,start)+output.code+html.slice(end));
+          NODE
+          echo '064eee15634bb64f8553b6996d233e0f95370abc683b331272120bfb5f6190f8  release.html' | sha256sum -c -
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          jq -Rs '{content: .,encoding:"utf-8"}' release.html | gh api --method POST "repos/$GITHUB_REPOSITORY/git/blobs" --input - --jq .sha | grep -x d1e052fd8a30e1f87a1c1bb3d0bf2a4db7aa601e
