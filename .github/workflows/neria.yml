@@ -1,0 +1,23 @@
+name: Neria
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/neria.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '7d33025e91f7df68811ecd888fba3063938183fa62875766006456f3dc418f0d  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/0276c11377c77736-ca4bf163818f14493f79026cfe5c4529/smooth-eA6d8iKRfuSyJB86o4yU0KYrt3E47h.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '2b722eda7639744b0cf42fcfa93dfb29ba6153128ec356f6743cf9e9c77885d5  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          rm data.zip
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Нерия: инерция головы, стебля и листьев, плавный поворот' -m 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          git push origin HEAD:main
