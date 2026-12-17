@@ -1,0 +1,23 @@
+name: Sprites
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/sprites.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '243137f05dfa9d55ef4579517a9e8a011a3b031a73b387b8af410556381ad976  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/1f29ae68be70a670-4093fce940cc9f156b4a4d8a15a3bc7d/sprites-release-zlpMzEVB4jjxjTXhI8QSrNiGHi7fll.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '1eb4667ab04f296a6ddc14d73d1e9269900ddf4bf55b544f5a031d176565a47b  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          rm data.zip
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Святилище Эха: рисованные спрайты окружения, дно и кладка стен' -m 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          git push origin HEAD:main
