@@ -1,0 +1,23 @@
+name: Clean
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/clean.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo 'cfaaa408c98956ed992875ad2877b6094bbcb8d16708d2e16dd18b9fd86803b6  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/99632b3d650ff836-d2caa33285c9716afbc78528bbf82ad2/clean-20261217-PDXT1wF3yY1Ri1WuT4O3bpKykNCAfg.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '243137f05dfa9d55ef4579517a9e8a011a3b031a73b387b8af410556381ad976  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          rm data.zip
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Святилище Эха: океан без бирюзового свечения и тёмных подложек, растения качаются' -m 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          git push origin HEAD:main
