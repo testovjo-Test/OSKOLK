@@ -1,0 +1,26 @@
+name: soft-release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/soft-release.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: replace PLAY.html
+        run: |
+          set -eu
+          echo '1eb4667ab04f296a6ddc14d73d1e9269900ddf4bf55b544f5a031d176565a47b  PLAY.html' | sha256sum -c -
+          curl -sS -f -o data.zip 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/1c71e882b9ebe5d1-f58a0215b70646d0de6c3700dfb1873f/soft-release-K7VvRdAFnCSHsbIIRacrjwiiiZ51M5.zip'
+          unzip -p data.zip PLAY.html > release.html
+          echo 'd5518a377fc397218decc01f5002a92fb0191bcf05282cab0c5f4bf3f77939cc  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          rm data.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add PLAY.html
+          git commit -m 'Святилище Эха: мягкие тени под предметами и каменная кладка на боковинах стен' -m 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          git push origin HEAD:main
