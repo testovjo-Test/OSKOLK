@@ -1,0 +1,23 @@
+name: Neria
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/neria.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '45a5e1ec44802bde63f69ad8a28a8967432db003468b6b7a9a16904ad02bd584  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/f8ab8a63eaf1dc34-5148246442eb3c49799652bd50d497ce/views-sA2Z0DCUbZJvOZ77PQGNbfStyvqqgr.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '0cd1ac167db0a38c342fab22080867f3a64e3477ec50f852c96c29d8ba08f6a7  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          rm data.zip
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Нерия: объёмная голова из десяти ракурсов, плевок семенами, рябь нырка' -m 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          git push origin HEAD:main
