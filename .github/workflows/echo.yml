@@ -1,0 +1,22 @@
+name: Echo
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/echo.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo 'cfaaa408c98956ed992875ad2877b6094bbcb8d16708d2e16dd18b9fd86803b6  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/2966d57ed18349b7-9e84aaaa4bda7d5349ae57a8a49e2668/map-20261217-V8srwWnldAwFpcCCrQamZdQdO87Kjd.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '6ee485a45865f2da39b4854c73573fa5878ecb4e2461d96a37eee9e056115808  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish the Echo Sanctuary map: four places and keeper Shen' -m 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          git push origin HEAD:main
