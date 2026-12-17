@@ -1,0 +1,23 @@
+name: Neria
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/neria.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo 'd5518a377fc397218decc01f5002a92fb0191bcf05282cab0c5f4bf3f77939cc  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/9ea7a583968d15aa-6d7e320fa61d6e36dd6215d108d5aa39/neria-rel2-X1xv8N1ntVYmWdPpczGilWYZyez5xX.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '7e51f923c811e5c2222476dd098109bf296f6a56fdc65ad02ff5fe351cadaafd  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          rm data.zip
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish Neria boss probe in test mode' -m 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          git push origin HEAD:main
