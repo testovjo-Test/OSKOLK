@@ -1,0 +1,22 @@
+name: Echo
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/echo.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo 'a515e8b0ed4e0228edbde3a72bbe56eaffe23cf205e8601f61e7c455b2e28e98  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/291be91d13688353-ec69ee7033f879e394f99ea57ecf2f20/eel-20261217-X0kpuZvEBvYMOUViDC2wYbDWH29Z7f.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '4070acb7bd663a2326e8d9e7845522fae378f8ee48d84e16a446f808e31a8677  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Святилище Эха, проба: угорь и рыба-фонарь' -m 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          git push origin HEAD:main
