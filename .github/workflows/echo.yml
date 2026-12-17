@@ -1,0 +1,22 @@
+name: Echo
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/echo.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo 'ea2ace619803f24367c910f455338f5a3f216fd76bf591325ce29f52e2dbf9cc  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/0423c33834eb0956-99a6c83dfbdd3e5fbb3319585cc7e60d/hits-wVM4Mjc90IRjclpIssbUd23LTYZSfv.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo 'a515e8b0ed4e0228edbde3a72bbe56eaffe23cf205e8601f61e7c455b2e28e98  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Проба «Святилища Эха»: удары по врагам — таран после промаха, три жилки, отдача и реакция тела'
+          git push origin HEAD:main
