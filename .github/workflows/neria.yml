@@ -1,0 +1,23 @@
+name: Neria
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/neria.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo 'f757528525034dd1911b0bbe5dee98c54b8315bdc38e58810623286cb44c17ee  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/b6acb50942ac0579-e1dce8d629f9f5dc808bc2c1558c3b5d/farm1-8kVS8xE6rj3giXKeaZqAcFgH6aTkhz.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '9f8b952a3253a150049c84c373a71d8e52af7ec3705db272a7860dcc79fa9dbf  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          rm data.zip
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Ферма: дом игрока, грядки, ремонт, стекло из космоса' -m 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          git push origin HEAD:main
