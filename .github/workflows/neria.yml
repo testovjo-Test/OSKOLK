@@ -1,0 +1,23 @@
+name: Neria
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/neria.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '77662c1b4af2dd899bad6df48ffe8aac42ae6a0ee022979b8284b531e12eebb2  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/eada784eafd2b384-19a404ee6527a94759a6d7da7638e7c6/farmmusic-m4hURk4rquKv8KuaUJvCe9rW9UvPcH.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo 'debf9564917de99928f6a3cdc3c2b69150f53e944579049a3fcbb34d699007d4  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          rm data.zip
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Ферма: своя музыка и звуки природы' -m 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          git push origin HEAD:main
