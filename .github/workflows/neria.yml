@@ -1,0 +1,23 @@
+name: Neria
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/neria.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '7b2a7426e69a9628feadad3e2dd42a3e5e8169ab50ce57bc3c7479ee843fd948  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/ee0848a8075ff689-77625654c3977ea5ca2ba955f097a4e3/clean4-j1hEZyXOU5eugmBKiPbA6FNmZaUpE9.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo 'f757528525034dd1911b0bbe5dee98c54b8315bdc38e58810623286cb44c17ee  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          rm data.zip
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Звук: чистые записи подбора, выстрела, залпа босса и семян' -m 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          git push origin HEAD:main
