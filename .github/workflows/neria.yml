@@ -1,0 +1,23 @@
+name: Neria
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/neria.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '65d7d00d9a98d0e13780d0c14ee7b3f5373a084a31853a057917696ed27851f6  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/edd9b06faff5e9f6-3f7a353672ddfc753a10d4f20da9562d/map-release-Ixj5IqRX33VsmW7987C6lKvrc6wXWm.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo 'd946570d7e13d185302e0ee67205a98623a561ea7aef04f69d2070ce31bcc4e6  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          rm data.zip
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Карта миров: с причала на карту, острова «Космос» и «Водный мир», списки карт' -m 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          git push origin HEAD:main
