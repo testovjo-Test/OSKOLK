@@ -1,0 +1,23 @@
+name: Neria
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/neria.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '9878197d6e097e7f8bca15e4a296c7d20a1d4736afdc917cd7134a2f5ab33016  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/49de7e21b7468b41-b6b391784f2ae76556069440d8a6187b/shen-release-7G6JiQwucMTO6Olp3cK3JfYzAKHMM4.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '2385cca1f86e1df83d083fec71c9694aa5d8cd91e1706900caa3653e4b45a16c  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          rm data.zip
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Шэнь в храме: живой скат, колокольчики памяти, диалоги, звук и музыка' -m 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          git push origin HEAD:main
