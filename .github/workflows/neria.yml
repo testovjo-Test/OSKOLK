@@ -1,0 +1,22 @@
+name: Buffs6
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/neria.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo 'ff1a1bf617bf00c097d11751b64794f7a183539aaa138218f6bab0bc5f0eea80  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/e8937a84f7ecd504-93da81d6482f4145f7873cd97b8b3ecb/buffs6-6EGl0UpbAlzcG39vbuwshmrAsU5180.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '9b22d71f0ea5ca7820b4facdde32667bc57c808525275003f7ac60d20ae4c76d  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Полёт: бафы каждые 6 секунд' -m 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+          git push origin HEAD:main
