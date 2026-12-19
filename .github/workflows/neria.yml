@@ -1,0 +1,22 @@
+name: Jeers
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/neria.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '4b3cc6cb6a6d0d39ac81d48988ee742e25d823a332627fa51f2b189f71b1f761  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/357bd22723c72ffc-b987efffefcb718229ecb0b125aef72d/jeers2-5XyyiZ9ARKcPMPk70U8WvmvT5IroFr.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '2350a44071e6cefb5994b9aebe2c37b5c021778afd5e76391add8f541bea65a1  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Полёт: новые насмешки Пинга, ориентиры без повторов, проход между бомбами' -m 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+          git push origin HEAD:main
