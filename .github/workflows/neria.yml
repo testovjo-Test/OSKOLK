@@ -1,0 +1,22 @@
+name: Balance
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/neria.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo 'bf41f93e687320c55bf8c593b2b27918ee1410e0e060d373d27d57520a679ba9  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/1d8f8e7b5977d713-fae81c099d643966026917d9fdb33ba0/balance-wqFQdKW7fxBzSJ1lKMKvCZI0lrQCZ2.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '4b3cc6cb6a6d0d39ac81d48988ee742e25d823a332627fa51f2b189f71b1f761  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Полёт: враги 8-го сектора с первой секунды, бафы каждые 10 с, луч Пинга из зрачка' -m 'Co-Authored-By: Claude <noreply@anthropic.com>'
+          git push origin HEAD:main
