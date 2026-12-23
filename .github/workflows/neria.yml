@@ -1,0 +1,23 @@
+name: Neria
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/neria.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '8c5516ebd59a3c6a27690be82f0d926b37cffbd56914537e5f659599fc8b528d  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/3dca323f883bcfdd-2eecc8a19e66e855375ba4ac66089c59/pxw13-kg6ISgRqZfIOnF3SlnlY5ORuOi7QjS.zip' -o data.zip
+          echo 'ed17328c88864ecd7635fc6b6cf7af55656848d5a7d00d800c7bb35fb2bc9499  data.zip' | sha256sum -c -
+          unzip -p data.zip PLAY.html > release.html
+          echo '870568228baedf801fd8267366e811a035f0b2fd4edf834e0e09383fa157964d  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Pixel World in Maps menu, Sanctuary from world map starts at sector 1, Lira intro on every entry' -m 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+          git push origin HEAD:main
