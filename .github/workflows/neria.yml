@@ -1,0 +1,22 @@
+name: Icons
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/neria.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo '6734dcb59613dcf097d66eff2c6a07e3722cbd6868809643822a04671cbaebfc  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/35346709e6a4d829-8cc69b058540a2353fb195f99fae5c0e/icons-RHNntqG0rBtWV7NYzeE2DtMbmrC1GK.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo '9185588f6068dbe26d1cf7911361a43c419ef60452ca6e7cba68d4e8ab1472eb  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Ферма: значки Палитры для кредитов и кристалла' -m 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+          git push origin HEAD:main
