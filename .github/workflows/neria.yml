@@ -1,0 +1,22 @@
+name: Neria
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/neria.yml]
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -eu
+          echo 'ff4e26e6d67c0700214d5715351d6279d57dc68944ec83d56b509160f6588429  PLAY.html' | sha256sum -c -
+          curl -fsSL 'https://w7o8fjvdfml34eaw.public.blob.vercel-storage.com/agent-file-uploads/cmxp8caz9000q02pe5be2p08a/cf31c31f1fc32b6f-624b3812a5abc356bcb9db314bdc5cfe/pxw3public-Q3oMijyZR0FU74Kb53P3sR2djrnLOB.zip' -o data.zip
+          unzip -p data.zip PLAY.html > release.html
+          echo 'ae7c433414fd51fbae8f738f54df91678098a71ec8adda4de9f7617373e925d4  release.html' | sha256sum -c -
+          mv release.html PLAY.html
+          git add PLAY.html
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Pixel World: visible fire spits, barrel shards, blaster capsules, wider hammer, Lira on Bagozavr, softer coin sounds' -m 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+          git push origin HEAD:main
